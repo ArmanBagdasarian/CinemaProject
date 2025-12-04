@@ -1,0 +1,72 @@
+﻿@using CinemaProject.BLL.ViewModels.Genre
+@using CinemaProject.BLL.ViewModels.Movie;
+@model MovieInfoVM;
+@{
+    Layout = "_Layout";
+}
+<img src="/images/movies/@Model.ImageFile" class="img-thumbnail">
+<a asp-action="AddPerson" asp-route-Id=@Model.Id>Add Actor</a>
+<a asp-action="AddAward" asp-route-Id=@Model.Id>Add Award</a>
+<div class="account-container">
+    <div class="account-box">
+        <h2 class="text-center mb-4">Update @Model.Name Info</h2>
+
+        <form asp-action="UpdateModel" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="Name" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="AgeRating" class="form-label"></label>
+                <select asp-for="AgeRating" asp-items="ViewBag.AgeRatingsVB" class="form-control"  >
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="CountryOfOrigin" class="form-label">Country</label>
+                <select asp-for="CountryOfOriginIds" class="form-control">
+                    @foreach (var country in ViewBag.Countries)
+                    {
+                        <option value="@country.Id"
+                            selected="@(Model.CountryOfOriginIds.Contains(country.Id) ? "selected" : null)">
+                            @country.Name
+                        </option>
+                    }
+
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Genres" class="form-label">Genres</label>
+                <select name= "GenreIds"  class="form-control" multiple>
+                    @foreach (GenreVM genre in ViewBag.GenresVB)
+                    {
+                        <option value="@genre.Id"
+                                selected="@(Model.GenreIds.Contains(genre.Id) ? "selected" : null)">
+                            @genre.Name
+                        </option>
+                        
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="YearOfProduction" class="form-label">Year Of Production</label>
+                <select asp-for="YearOfProduction" class="form-control">
+
+                    <option value="@Model.YearOfProduction" selected>@Model.YearOfProduction</option>
+                    <option value=null>-</option>
+
+                    @for (int i = DateTime.Now.Year + 10; i >= 1900; i--)
+                    { @if (i != @Model.YearOfProduction)
+                        {
+                            <option>
+                                @i
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Image</label>
+                <input type="file" name="mainImage" class="form-control">
+            </div>
+            <input type="submit" value="Update" class="btn btn-success w-100 p-2" />
+        </form>

@@ -1,0 +1,56 @@
+﻿@using CinemaProject.BLL.ViewModels.User
+@model UserVM
+@{
+    // ViewData["Title"] = "CreateModel";
+    Layout = "_Layout";
+}
+
+<div class="account-container">
+    <div class="account-box">
+        <h2 class="text-center mb-4">Register</h2>
+        <form asp-action="CreateModel" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Nickname" class="form-label"></label>
+                <input asp-for="Nickname" class="form-control" placeholder="Nickname" />
+
+                <span asp-validation-for="Nickname" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="Email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DOB" class="form-label"></label>
+                <input asp-for="DOB" class="form-control" placeholder="Date of Birth" />
+                <span asp-validation-for="DOB" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" placeholder="Password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="PasswordConfirm" class="form-label"></label>
+                <input asp-for="PasswordConfirm" class="form-control" placeholder="Confirm Password" />
+                <span asp-validation-for="PasswordConfirm" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Avatar" class="form-label"></label>
+                <input asp-for="Avatar" class="form-control" placeholder="Avatar" />
+                <span asp-validation-for="Avatar" class="text-danger"></span>
+            </div>
+            <span style="color:red" >
+            @if (ViewBag.ErrorMessage is not null)
+            {
+                @ViewBag.ErrorMessage
+                ;
+            }</span>
+            <input type="submit" value="Register" class="btn btn-success w-100 p-2" />
+            <p class="text-center mt-2">
+                Already have an account? <a asp-controller="User" asp-action="SignIn" class="text-decoration-none">SignIn</a>
+            </p>
+        </form>
+    </div>
+</div>

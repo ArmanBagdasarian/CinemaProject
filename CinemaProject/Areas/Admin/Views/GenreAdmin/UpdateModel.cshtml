@@ -1,0 +1,15 @@
+﻿@using CinemaProject.BLL.ViewModels.Genre;
+@model GenreVM;
+@{
+    Layout = "_Layout";
+}
+
+    <div class="account-box">
+        <h2 class="text-center mb-4">Update @Model.Name Info</h2>
+        <form asp-action="UpdateModel" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="Name" />
+            </div>   
+            <input type="submit" value="Update" class="btn btn-success w-100 p-2" />
+        </form>

@@ -1,0 +1,58 @@
+﻿@using CinemaProject.BLL.ViewModels.Country;
+@model List<CountryVM>;
+@{
+    Layout = "_Layout";
+}
+
+<h1>Main Page</h1>
+
+
+<a asp-action="CreateModel" class="btn btn-outline-success">Add Country</a>
+
+<br>
+<br>
+
+<table class="table table-dark table-striped-columns">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col"></th>
+            <th scope="col">Name</th>
+            <th scope="col">Update</th>
+            <th scope="col">Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count != 0)
+        {
+            System.Int32 num = 1;
+            @foreach (var item in Model)
+            {
+                {
+                    <tr>
+                        <th scope="row">@num</th>
+
+                        <td><img src="/images/countries/@item.ImageFile" style="width:15%;"></td>
+
+                        <td><a asp-action="GetModelById" asp-route-Id=@item.Id>@item.Name</a></td>
+
+                        <td>
+                            <a asp-action="UpdateModel" asp-route-id=@item.Id button class="btn btn-outline-primary">Update</a>
+                        </td>
+
+                        <td>
+                            <a asp-action="DeleteModel" asp-route-id=@item.Id button class="btn btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+                num++;
+            }
+        }
+        else
+        {
+        <td colspan="4" class="text-center text-uppercase font-weight-bold">
+            Empty
+        </td>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,39 @@
+﻿@using CinemaProject.BLL.ViewModels.User
+@model UserSignInVM;
+@{
+    Layout = "_Layout";
+    ViewData["HideHeader"] = true;
+}
+
+<h1>SignIn</h1>
+
+<div class="account-container">
+    <div class="account-box">
+        <h2 class="text-center mb-4">SignIn</h2>
+        <form asp-area="Admin" asp-controller="UserAdmin" asp-action="SignIn" method="post" asp-antiforgery="true">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="Email" />
+
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" placeholder="Password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <span style="color:red">
+                @if (ViewBag.ErrorMessage is not null)
+                {
+                    @ViewBag.ErrorMessage
+                    ;
+                }
+            </span>
+            <input type="submit" value="SignIn" class="btn btn-success w-100 p-2" />
+            <p class="text-center mt-2">
+                Do not have an account? <a asp-area="Admin" asp-controller="UserAdmin" asp-action="CreateModel" class="text-decoration-none">Registration</a>
+            </p>
+        </form>
+    </div>
+</div>

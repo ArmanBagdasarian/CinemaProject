@@ -1,0 +1,44 @@
+﻿@using CinemaProject.BLL.ViewModels.Award;
+@model AwardTypeVM;
+@{
+    Layout = "_Layout";
+}
+
+<img src="/images/awards/@Model.ImageFile" class="img-thumbnail">
+
+<div class="account-container">
+    <div class="account-box">
+        <h2 class="text-center mb-4">Update @Model.Name Info</h2>
+
+        <form asp-action="UpdateModel" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="Name" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <input asp-for="Description" class="form-control" placeholder="Description" />
+            </div>
+@*             <div class="mb-3">
+                <label asp-for="Year" class="form-label">Year</label>
+                <select asp-for="Year" class="form-control">
+
+                    <option value="@Model.Year" selected>@Model.Year</option>
+                    <option value=null>-</option>
+
+                    @for (int i = DateTime.Now.Year + 10; i >= 1900; i--)
+                    {if (i != Model.Year)
+                       {
+                         <option>
+                            @i
+                        </option>
+                        }
+                    }
+                </select>
+            </div> *@
+            <div class="mb-3">
+                <label class="form-label">Image</label>
+                <input type="file" name="mainImage" class="form-control">
+            </div>
+            <input type="submit" value="Update" class="btn btn-success w-100 p-2" />
+        </form>

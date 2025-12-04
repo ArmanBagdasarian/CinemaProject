@@ -1,0 +1,69 @@
+﻿@using CinemaProject.BLL.ViewModels.Movie
+
+@model List<MovieInfoVM>;
+@{
+    Layout = "_Layout";
+}
+
+<h1>Add Person to Movie</h1>
+
+<table class="table table-dark table-striped-columns">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col"></th>
+            <th scope="col">Name</th>
+            <th scope="col">AgeRating</th>
+            <th scope="col">YearOfProduction</th>
+            <th scope="col">Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int num = 1;
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <th scope="row">@num</th>
+
+                    <td><img src="/images/movies/@item.ImageFile" style="width:15%;"></td>
+
+                    <td>@item.Name</td>
+
+                    <td>@item.AgeRating</td>
+
+                    <td>@item.YearOfProduction</td>
+
+                    <td>
+                        <form asp-action="AddMovie" method="post">
+                            <input type="hidden" name="PersonId" value="@ViewBag.PersonId" />
+                            <input type="hidden" name="MovieId" value="@item.Id" />
+
+
+                            <select asp-items="ViewBag.PersonRole" name="MovieRole" class="form-control">
+                            </select>
+                            @*   <select name="MovieRole">
+                                @foreach (SelectListItem role in ViewBag.PersonRole)
+                                {
+                                    <option value="@role.Value">@role.Value</option>
+                                }
+                            </select> *@
+
+                            <button type="submit" class="btn btn-primary">
+                                Add
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                num++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center text-uppercase font-weight-bold">Empty</td>
+            </tr>
+        }
+    </tbody>

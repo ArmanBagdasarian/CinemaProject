@@ -1,0 +1,88 @@
+﻿@using CinemaProject.BLL.ViewModels.Movie
+@model MovieInfoVM;
+@{
+    Layout = "_Layout";
+}
+
+@* <h1 class="text-center mb-4">@Model.Name</h1> *@
+
+<div class="card mb-3" style="max-width: 540px;">
+    <div class="row g-0">
+        <div class="col-md-4">
+            <div class="card text-bg-dark">
+
+            <img src="/images/movies/@Model.ImageFile" class="img-fluid rounded-start" >
+                <div class="card-img-overlay d-flex justify-content-end align-items-start">
+            <a asp-area="Admin" asp-controller="MovieAdmin" asp-action="DeleteModel" asp-route-Id=@Model.Id class="bi bi-trash" style="color:red"></a>
+            <a asp-area="Admin" asp-controller="MovieAdmin" asp-action="UpdateModel" asp-route-Id=@Model.Id class="bi bi-pen" style="color:white"></a>
+            </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">@Model.Name</h5>
+                <div class ="mb-3">
+                    Age Rating @Model.AgeRating
+                </div>
+                <div class="mb-3">
+                    Year Of Production  @Model.YearOfProduction
+                </div>
+                <div class="mb-3">
+                    @if (Model.MoviePeople != null && Model.MoviePeople.Any())
+                    @foreach (var item in Model.MoviePeople.GroupBy(gb => gb.MovieRole))
+                    {
+                      <h6>@item.Key</h6>
+                      foreach (var item2 in item)
+                        {
+                            <div class="mb-3">
+                                @item2.PersonName @item2.PersonSurName
+                            </div>
+                        }
+                        }
+                </div>
+                <div class="mb-3">
+                    @if (Model.CountryOfOrigin != null && Model.CountryOfOrigin.Any())
+                    {
+                        <h6>@(Model.CountryOfOrigin.Count>1 ? "Countries" : "Country")</h6>
+                        @foreach (var item in Model.CountryOfOrigin)
+                        {
+                            <div class="mb-3">
+                                <td>
+                                    @item.Name  <img src="/images/countries/@item.ImageFile" style="width:15%;">
+                                </td>
+                            </div>
+                        }
+                    }
+                </div>
+                <div class="mb-3">
+                    @if (Model.Awards != null && Model.Awards.Any())
+                    {
+                        <h6>Awards</h6>  
+                        @foreach (var item in Model.Awards)
+                        {
+                            <div class="mb-3">
+                                @item.Name
+                            </div>
+                        }
+                    }
+                </div>
+
+                <div class="mb-3">
+                    @if (Model.Genres != null && Model.Genres.Any())
+                    {
+                        <h6>Genres</h6>
+                        @foreach (var item in Model.Genres)
+                        {
+                            <div class="mb-3">
+                                @item.Name
+                            </div>
+                        }
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+

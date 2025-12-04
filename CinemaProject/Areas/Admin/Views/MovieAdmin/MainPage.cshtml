@@ -1,0 +1,282 @@
+﻿@using CinemaProject.BLL.ViewModels.Movie;
+@using CinemaProject.DAL.Entities
+@using CinemaProject.DAL.Entities.Filter
+@using CinemaProject.DAL.Repositories
+@model PaginatedListRepository<MovieInfoVM>;
+@{
+    Layout = "_Layout";
+}
+
+<h1>MainPage</h1>
+
+<a asp-action="CreateModel" class="btn btn-outline-success mb-2">Add Movie</a>
+
+<div class="mb-3 w-100">
+    <form class="gap-2" role="search">
+        <div class="row">
+            <div class="col-2">
+                <input type="hidden" name="pageSize" value="@ViewBag.PageSize" />
+                <input class="form-control w-auto" type="search" placeholder="Search" aria-label="Search" name="filterMovie.Name" value="@ViewBag.MovieName" />
+
+            </div>
+            <div class="col-2">
+                <select name="filterMovie.MinYear" class="form-control">
+
+                    <option value="">-</option>
+                    @for (int i = DateTime.Now.Year + 10; i >= 1900; i--)
+                    {
+                        @if (i == ViewBag.MinYear)
+                        {
+                            <option selected value="@i">
+                                @i
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@i">
+                                @i
+                            </option>
+                        }
+                    }
+                </select>
+
+              
+            </div>
+            <div class="col-2">
+                <select name="filterMovie.MaxYear" class="form-control">
+
+                    <option value="">-</option>
+                    @for (int i = DateTime.Now.Year + 10; i >= 1900; i--)
+                    {
+                        @*  @if (i != DateTime.Now.Year )
+                    {
+                        <option>
+                            @i
+                        </option>
+                    } *@
+
+                        @if (i == ViewBag.MaxYear)
+                        {
+                            <option selected value="@i">
+                                @i
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@i">
+                                @i
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-2">
+                <select multiple name="filterMovie.GenresIds" class="form-control w-100">
+                    <option value="">-</option>
+                    @foreach (var item in ViewBag.GenresVB)
+                    {
+                        if (ViewBag.SelectedGenres != null && ((List<int>)ViewBag.SelectedGenres).Contains(item.Id))
+                        {
+                            <option selected value="@item.Id">
+                                @item.Name
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@item.Id">
+                                @item.Name
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-2">
+                <select multiple name="filterMovie.CountriesIds" class="form-control w-100">
+                    <option value="">-</option>
+                    @foreach (var item in ViewBag.CountriesVB)
+                    {
+                        if (ViewBag.SelectedCountries != null && ((List<int>)ViewBag.SelectedCountries).Contains(item.Id))
+                        {
+                            <option selected value="@item.Id">
+                                @item.Name
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@item.Id">
+                                @item.Name
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+       
+        <div class="col-12">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+           
+        </div>
+
+        
+
+       
+
+    
+    </form>
+
+@{
+    int[] sizes = { 1, 2, 5, 10 };
+}
+
+    <form class="d-flex gap-2" method="get">
+    <input type="hidden" name="filterMovie.Name" value="@ViewBag.MovieName" />
+        <input type="hidden" name="filterMovie.MinYear" value="@ViewBag.MinYear" />
+        <input type="hidden" name="filterMovie.MaxYear" value="@ViewBag.MaxYear" />
+      
+        @foreach (var genreId in (List<int>?)ViewBag.SelectedGenres ?? new List<int>())
+        {
+            <input type="hidden" name="filterMovie.GenresIds" value="@genreId" />
+        }
+
+
+        @foreach (var countryId in (List<int>?)ViewBag.SelectedCountries ?? new List<int>())
+        {
+            <input type="hidden" name="filterMovie.CountriesIds" value="@countryId" />
+        }
+
+    <select name="pageSize" class="form-control w-auto" onchange="this.form.submit()">
+        <option value=@ViewBag.PageSize selected=@ViewBag.PageSize>@ViewBag.PageSize</option>
+        @foreach (var size in sizes)
+        {
+            if (@ViewBag.PageSize != size)
+            {
+                <option value="@size">@size</option>
+            }
+        }
+    </select>
+</form>
+</div>
+
+<span style="color:red">
+    @if (ViewBag.YearError is not null)
+    {
+        @ViewBag.YearError
+        ;
+    }
+</span>
+
+<table class="table table-dark table-striped-columns">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col"></th>
+            <th scope="col">Name</th>
+            <th scope="col">AgeRating</th>
+            <th scope="col">YearOfProduction</th>
+            <th scope="col">Update</th>
+            <th scope="col">Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        { 
+            int num = 1; 
+        @foreach (var item in Model)
+        {
+          <tr>
+              <th scope="row">@num</th>
+
+              <td><img src = "/images/movies/@item.ImageFile" style="width:15%;"></td>
+                     
+              <td><a asp-action="GetModelById" asp-route-Id=@item.Id>@item.Name</a></td>
+
+              <td>@item.AgeRating</td>
+
+              <td>@item.YearOfProduction</td>
+
+              <td>
+                 <a asp-action="UpdateModel" asp-route-id=@item.Id class="btn btn-outline-primary">Update</a>
+              </td>
+
+              <td>
+                 <a asp-action="DeleteModel" asp-route-id=@item.Id class="btn btn-outline-danger">Delete</a>
+              </td>
+          </tr>
+
+            num++;
+            }
+          }
+        else
+        {
+           <tr>
+                <td colspan="7" class="text-center text-uppercase font-weight-bold">Empty</td>
+            </tr>
+        }
+    </tbody>
+
+    <nav aria-label="...">
+        <ul class="pagination">
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link text-black" asp-route-currentPage="1" asp-route-pageSize=@ViewBag.PageSize
+                                                                          asp-route-Name=@ViewBag.MovieName 
+                                                                          asp-route-MinYear=@ViewBag.MinYear 
+                                                                          asp-route-MaxYear=@ViewBag.MaxYear
+                                                                          asp-route-CountriesIds=@ViewBag.CountryQueryString
+                                                                          asp-route-GenresIds=@ViewBag.SelectedGenres>
+                    <span>First</span>
+                </a>
+            </li>
+
+            <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                <a class="page-link text-black" asp-route-currentPage="@(Model.CurrentPage - 1)" asp-route-pageSize=@ViewBag.PageSize 
+                                                                                                 asp-route-Name=@ViewBag.MovieName 
+                                                                                                 asp-route-MinYear=@ViewBag.MinYear 
+                                                                                                 asp-route-MaxYear=@ViewBag.MaxYear
+                                                                                                 asp-route-CountriesIds=@ViewBag.CountryQueryString
+                                                                                                 asp-route-GenresIds=@ViewBag.SelectedGenres>
+                    
+                    <span>Previous</span>
+                </a>
+            </li>
+
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+                    <a class="page-link text-black" asp-route-currentPage="@i" 
+                                                    asp-route-pageSize=@ViewBag.PageSize 
+                                                    asp-route-Name=@ViewBag.MovieName 
+                                                    asp-route-MinYear=@ViewBag.MinYear 
+                                                    asp-route-MaxYear=@ViewBag.MaxYear
+                                                    asp-route-CountriesIds=@ViewBag.CountryQueryString
+                                                    asp-route-GenresIds=@ViewBag.SelectedGenres> @i </a>
+                </li>
+            }
+
+            <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                <a class="page-link text-black" asp-route-currentPage="@(Model.CurrentPage + 1)"
+                                                asp-route-pageSize=@ViewBag.PageSize 
+                                                asp-route-Name=@ViewBag.MovieName 
+                                                asp-route-MinYear=@ViewBag.MinYear 
+                                                asp-route-MaxYear=@ViewBag.MaxYear
+                                                asp-route-CountriesIds=@ViewBag.CountryQueryString
+                                                asp-route-GenresIds=@ViewBag.SelectedGenres>
+                    <span>Next</span>
+                </a>
+            </li>
+
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link text-black" asp-route-currentPage="@Model.TotalPages" 
+                                                asp-route-pageSize=@ViewBag.PageSize 
+                                                asp-route-Name=@ViewBag.MovieName 
+                                                asp-route-MinYear=@ViewBag.MinYear 
+                                                asp-route-MaxYear=@ViewBag.MaxYear
+                                                asp-route-CountriesIds=@ViewBag.CountryQueryString
+                                                asp-route-GenresIds=@ViewBag.SelectedGenres>
+                                               
+                    <span>Last</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</table>
+ 
